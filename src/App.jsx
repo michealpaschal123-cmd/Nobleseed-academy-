@@ -2,11 +2,11 @@ import { useState } from "react";
 import { supabase } from "./lib/supabase";
 
 const photos = {
-  hero: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2200&q=88",
-  study: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85",
-  library: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85",
-  campus: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1400&q=85",
-  notebook: "https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=1000&q=85",
+  hero: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2200&q=90",
+  class: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=88",
+  study: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=88",
+  library: "https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=1200&q=88",
+  campus: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=88",
 };
 
 export default function App() {
@@ -43,62 +43,57 @@ export default function App() {
   return <main className="site-shell">
     <header className="topbar">
       <a className="brand" href="#home" onClick={() => setMode("home")} aria-label="Nobleseed Academy home">
-        <span className="brand-mark">N</span><span className="brand-name">NOBLESEED <i>ACADEMY</i></span>
+        <span className="brand-mark">N</span><span className="brand-name">NOBLESEED<span>ACADEMY</span></span>
       </a>
       <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? "×" : "☰"}</button>
       <nav className={menuOpen ? "nav-links nav-open" : "nav-links"}>
-        <a href="#academy" onClick={() => setMenuOpen(false)}>The academy</a>
-        <a href="#learning" onClick={() => setMenuOpen(false)}>Learning</a>
-        <a href="#approach" onClick={() => setMenuOpen(false)}>Our approach</a>
+        <a href="#programmes" onClick={() => setMenuOpen(false)}>Explore learning</a>
+        <a href="#about" onClick={() => setMenuOpen(false)}>About us</a>
+        <a href="#experience" onClick={() => setMenuOpen(false)}>The experience</a>
       </nav>
-      <button className="nav-cta" onClick={() => openAccount("signin")}>Student sign in <span>↗</span></button>
+      <div className="nav-actions"><button className="nav-login" onClick={() => openAccount("signin")}>Log in</button><button className="nav-join" onClick={() => openAccount("signup")}>Get started <span>↗</span></button></div>
     </header>
 
     <section className="hero" id="home">
-      <img className="hero-image" src={photos.hero} alt="University students gathered together for a collaborative learning session" />
-      <div className="hero-shade"></div>
+      <img className="hero-image" src={photos.hero} alt="Students learning and collaborating together" />
+      <div className="hero-wash"></div>
       <div className="hero-content">
-        <div className="hero-kicker"><span></span> KNOWLEDGE WITHOUT BORDERS</div>
-        <h1>The world is<br />your <em>classroom.</em></h1>
-        <p>A new generation of learning starts with curiosity. Discover knowledge, build practical skills and move confidently towards what comes next.</p>
-        <div className="hero-buttons">
-          <button className="primary-btn" onClick={() => openAccount("signup")}>Begin your journey <span>↗</span></button>
-          <a className="hero-link" href="#learning">Explore the academy <span>↓</span></a>
-        </div>
+        <div className="eyebrow"><i></i> A WORLD OF LEARNING, OPEN TO YOU</div>
+        <h1>Make your next<br/>move <span>count.</span></h1>
+        <p>Discover new ideas. Build real-world knowledge. Learn on your terms with an academy designed for curious minds and ambitious futures.</p>
+        <div className="hero-actions"><button className="button-primary" onClick={() => openAccount("signup")}>Start learning <b>↗</b></button><a href="#programmes" className="text-link">Explore the academy <span>↓</span></a></div>
+        <div className="hero-note"><span className="note-line"></span><span>SELF-PACED</span><span>·</span><span>GLOBAL ACCESS</span><span>·</span><span>BUILT AROUND YOU</span></div>
       </div>
-      <div className="hero-bottom"><span>SELF-PACED LEARNING</span><b>·</b><span>OPEN TO THE WORLD</span><span className="hero-scroll">SCROLL TO DISCOVER ↓</span></div>
-      <div className="hero-counter">01 <i>/</i> 04</div>
+      <div className="hero-side-label">NOBLESEED ACADEMY <span>— KNOWLEDGE WITHOUT BORDERS</span></div>
+      <div className="hero-image-caption"><span className="caption-dot"></span> LEARN BEYOND LIMITS</div>
     </section>
 
-    <section className="intro-section" id="academy">
-      <div className="intro-image-wrap"><img src={photos.study} alt="Students collaborating around a table" /><span className="image-stamp">LEARN<br/>TOGETHER</span></div>
-      <div className="intro-copy"><div className="section-kicker">01 — A DIFFERENT KIND OF ACADEMY</div><h2>Curiosity has<br />no <em>boundaries.</em></h2><p className="intro-lead">We believe learning should fit the ambition of the learner — not the other way around.</p><p className="body-copy">Nobleseed Academy is a digital learning space for curious minds everywhere. Explore ideas, develop useful skills and shape your own path through flexible, self-paced learning.</p><a className="under-link" href="#approach">Discover our philosophy <span>↗</span></a></div>
+    <section className="intro-band" id="about">
+      <div className="intro-label">01 / THE ACADEMY</div>
+      <div className="intro-main"><h2>Education should<br/>move at <span>your pace.</span></h2><div className="intro-detail"><p>Nobleseed Academy is a digital space for people who want more from learning. Explore ideas, strengthen your skills and shape your own path — wherever you are in the world.</p><a href="#experience" className="under-link">Discover our approach <span>↗</span></a></div></div>
+      <div className="intro-visual"><img src={photos.class} alt="Learners sharing ideas in a collaborative study session"/><div className="visual-tag"><strong>LEARN</strong><span>WITHOUT BORDERS</span></div></div>
     </section>
 
-    <section className="learning-section" id="learning">
-      <div className="section-heading"><div><div className="section-kicker">02 — YOUR LEARNING JOURNEY</div><h2>Make knowledge<br /><em>move with you.</em></h2></div><p>Find a subject that sparks something. Learn in your own time, from wherever you are.</p></div>
-      <div className="learning-grid">
-        <article className="learning-card card-large"><img src={photos.library} alt="Learner working on a laptop" /><div className="card-overlay"></div><div className="card-content"><span>01 / FLEXIBLE BY DESIGN</span><h3>Learn at<br />your pace.</h3><p>Build a learning rhythm that works for your life.</p></div></article>
-        <article className="learning-card"><img src={photos.notebook} alt="Open notebook and study materials" /><div className="card-overlay"></div><div className="card-content"><span>02 / BUILT FOR CURIOSITY</span><h3>Follow what<br />moves you.</h3><p>Explore ideas and grow your capabilities.</p></div></article>
-        <article className="learning-card"><img src={photos.campus} alt="University campus with students" /><div className="card-overlay"></div><div className="card-content"><span>03 / WITHOUT BORDERS</span><h3>Go beyond<br />your horizon.</h3><p>Access your learning wherever the journey takes you.</p></div></article>
+    <section className="programmes-section" id="programmes">
+      <div className="section-topline"><span>02 / EXPLORE POSSIBILITIES</span><span>YOUR JOURNEY STARTS HERE</span></div>
+      <div className="programmes-heading"><h2>Find what<br/><span>moves you.</span></h2><p>Learning is personal. Find a direction that inspires you, then give yourself the space to grow.</p></div>
+      <div className="programme-grid">
+        <article className="programme-card programme-feature"><img src={photos.study} alt="A learner studying on a laptop"/><div className="programme-overlay"></div><div className="programme-info"><span>01 — FLEXIBLE LEARNING</span><h3>Your time.<br/>Your rhythm.</h3><p>Make progress in a way that fits your life.</p></div><span className="card-arrow">↗</span></article>
+        <article className="programme-card"><img src={photos.library} alt="Notebook and learning materials"/><div className="programme-overlay"></div><div className="programme-info"><span>02 — PERSONAL GROWTH</span><h3>Stay curious.</h3><p>Keep discovering. Keep becoming.</p></div><span className="card-arrow">↗</span></article>
+        <article className="programme-card"><img src={photos.campus} alt="Modern university campus"/><div className="programme-overlay"></div><div className="programme-info"><span>03 — GLOBAL MINDSET</span><h3>Think bigger.</h3><p>Let knowledge take you further.</p></div><span className="card-arrow">↗</span></article>
       </div>
-      <div className="catalogue-note"><span className="note-symbol">✳</span><div><strong>The course library is growing.</strong><p>New learning opportunities will appear here as they are curated and published.</p></div><span className="note-status">MORE TO DISCOVER</span></div>
+      <div className="library-footer"><div className="library-icon">✳</div><div><strong>A growing library of ideas.</strong><p>New courses and learning opportunities will be added as they are curated and published.</p></div><span>MORE TO COME</span></div>
     </section>
 
-    <section className="approach-section" id="approach">
-      <div className="approach-photo"><img src={photos.hero} alt="A group of learners sharing ideas" /></div>
-      <div className="approach-copy"><div className="section-kicker">03 — THE NOBLESEED APPROACH</div><h2>Learn with<br /><em>intention.</em></h2><p>Education is more than collecting information. It is the confidence to question, the courage to create and the ability to turn knowledge into meaningful action.</p><div className="principles"><div><b>01</b><span><strong>Stay curious</strong><small>Keep asking better questions.</small></span></div><div><b>02</b><span><strong>Own your growth</strong><small>Take charge of your learning journey.</small></span></div><div><b>03</b><span><strong>Think beyond borders</strong><small>Let your ideas travel further.</small></span></div></div></div>
+    <section className="experience-section" id="experience">
+      <div className="experience-image"><img src={photos.hero} alt="Students working together in a bright learning environment"/><div className="experience-image-note">A NEW WAY<br/>TO MOVE FORWARD</div></div>
+      <div className="experience-copy"><div className="eyebrow dark-eyebrow">03 / THE NOBLESEED EXPERIENCE</div><h2>Learn with<br/><span>purpose.</span></h2><p>We believe education is not simply about what you know. It is about what you can imagine, question and make possible with that knowledge.</p><div className="experience-points"><div><b>01</b><span><strong>Be curious</strong><small>Ask questions. Explore new perspectives.</small></span></div><div><b>02</b><span><strong>Own your journey</strong><small>Build a learning rhythm that works for you.</small></span></div><div><b>03</b><span><strong>Go further</strong><small>Turn what you learn into what comes next.</small></span></div></div></div>
     </section>
 
-    <section className="closing-section"><div className="closing-kicker">YOUR NEXT CHAPTER STARTS HERE</div><h2>Make room for<br /><em>what’s possible.</em></h2><p>One idea can change your direction. Start exploring yours.</p><button className="primary-btn closing-btn" onClick={() => openAccount("signup")}>Join Nobleseed Academy <span>↗</span></button></section>
+    <section className="closing-section"><div className="closing-orb"></div><div className="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div><h2>There is more<br/> <span>within reach.</span></h2><p>Take the first step. Your next opportunity could start with one new idea.</p><button className="button-primary" onClick={() => openAccount("signup")}>Join Nobleseed Academy <b>↗</b></button></section>
 
-    <footer className="footer"><a className="brand" href="#home"><span className="brand-mark">N</span><span className="brand-name">NOBLESEED <i>ACADEMY</i></span></a><span className="footer-motto">KNOWLEDGE WITHOUT BORDERS.</span><span className="copyright">© {new Date().getFullYear()} NOBLESEED ACADEMY</span></footer>
+    <footer className="footer"><a className="brand footer-brand" href="#home"><span className="brand-mark">N</span><span className="brand-name">NOBLESEED<span>ACADEMY</span></span></a><span className="footer-motto">KNOWLEDGE WITHOUT BORDERS.</span><span className="copyright">© {new Date().getFullYear()} NOBLESEED ACADEMY</span></footer>
 
-    {mode !== "home" && <div className="auth-overlay" role="dialog" aria-modal="true" aria-label="Student account">
-      <div className="auth-card"><button className="close-btn" onClick={() => {setMode("home");setNotice("");}} aria-label="Close">×</button><div className="section-kicker">NOBLESEED ACADEMY</div><h2>{mode === "signup" ? "Start your journey." : "Welcome back."}</h2><p>{mode === "signup" ? "Create your student account and make space for what’s next." : "Sign in to continue where your learning left off."}</p>
-        <form onSubmit={authenticate}><label>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required autoComplete="email" placeholder="you@example.com"/></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} required minLength="8" autoComplete={mode === "signup" ? "new-password" : "current-password"} placeholder="At least 8 characters"/></label><button className="primary-btn auth-submit" disabled={busy}>{busy ? "Please wait…" : mode === "signup" ? "Create student account ↗" : "Sign in ↗"}</button></form>
-        {notice && <div className="notice" role="status">{notice}</div>}<div className="switch-mode">{mode === "signup" ? "Already have an account?" : "New to the academy?"} <button onClick={() => {setMode(mode === "signup" ? "signin" : "signup");setNotice("");}}>{mode === "signup" ? "Sign in" : "Create account"}</button></div>
-      </div>
-    </div>}
+    {mode !== "home" && <div className="auth-overlay" role="dialog" aria-modal="true" aria-label="Student account"><div className="auth-card"><button className="close-btn" onClick={() => {setMode("home");setNotice("");}} aria-label="Close">×</button><div className="auth-mark">N</div><div className="auth-kicker">NOBLESEED ACADEMY</div><h2>{mode === "signup" ? "Your journey starts here." : "Welcome back."}</h2><p>{mode === "signup" ? "Create your student account and make space for what’s next." : "Sign in to continue where your learning left off."}</p><form onSubmit={authenticate}><label>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required autoComplete="email" placeholder="you@example.com"/></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} required minLength="8" autoComplete={mode === "signup" ? "new-password" : "current-password"} placeholder="At least 8 characters"/></label><button className="button-primary auth-submit" disabled={busy}>{busy ? "Please wait…" : mode === "signup" ? "Create student account ↗" : "Log in ↗"}</button></form>{notice && <div className="notice" role="status">{notice}</div>}<div className="switch-mode">{mode === "signup" ? "Already have an account?" : "New to the academy?"} <button onClick={() => {setMode(mode === "signup" ? "signin" : "signup");setNotice("");}}>{mode === "signup" ? "Log in" : "Create account"}</button></div></div></div>}
   </main>;
 }
