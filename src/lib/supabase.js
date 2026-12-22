@@ -1,6 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 
-const url = import.meta.env.VITE_SUPABASE_URL;
-const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
+// The publishable key is designed for browser use. Netlify environment
+// variables can override these defaults for other deployment environments.
+const url = import.meta.env.VITE_SUPABASE_URL || "https://cwpdjywzuxqvwmghkrjm.supabase.co";
+const key = import.meta.env.VITE_SUPABASE_ANON_KEY || "sb_publishable_xIFzXDO4L6uP1icIYcUNaA_c";
 
-export const supabase = url && key ? createClient(url, key) : null;
+export const supabase = createClient(url, key);
