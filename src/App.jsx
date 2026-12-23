@@ -88,18 +88,18 @@ export default function App() {
       {authMode==="signin"&&<button className="forgot-link" type="button" onClick={()=>{setAuthMode("reset");setNotice("");}}>Forgot password?</button>}
       <Button type="submit" disabled={busy}>{busy?"Please wait…":authMode==="signup"?"Create student account ↗":authMode==="reset"?"Send reset link ↗":"Sign in ↗"}</Button></form>
       {notice&&<div className="notice" role="status">{notice}</div>}
-      <div className="auth-switch">{authMode==="signup"?"Already have an account?":authMode==="reset"?"Remembered your password?":"New to the academy?"} <button onClick={()=>{setAuthMode(authMode==="signup"?"signin":"signin");setNotice("");}}>{authMode==="signup"||authMode==="reset"?"Sign in":"Create account"}</button></div>
+      <div className="auth-switch">{authMode==="signup"?"Already have an account?":authMode==="reset"?"Remembered your password?":"New to the academy?"} <button onClick={()=>{setAuthMode(authMode==="signup"||authMode==="reset"?"signin":"signup");setNotice("");}}>{authMode==="signup"||authMode==="reset"?"Sign in":"Create account"}</button></div>
       <button className="back-link" onClick={()=>navigate("home")}>← Back to homepage</button>
     </div></section>;
   }
 
   function Explore() {
     return <section className="page-content wrap"><div className="eyebrow">THE COURSE LIBRARY</div><div className="page-heading"><div><h1>Explore <em>learning.</em></h1><p>Find a subject that moves you forward.</p></div><div className="search-box"><span>⌕</span><input aria-label="Search courses" placeholder="Search courses" value={search} onChange={e=>setSearch(e.target.value)}/></div></div>
-      {filtered.length===0?<EmptyState icon="⌕" title={search?"No courses found yet.":"Courses are coming into focus."} body={search?"Try another search, or check back as new courses are published.":"Our course library is being prepared. Published courses will appear here for you to explore and enrol in."} action="Back to homepage" onAction={()=>navigate("home")}/>:null}
+      {filtered.length===0?<EmptyState icon="⌕" title={search?"No courses found yet.":"Courses are coming into focus."} body={search?"Try another search, or check back as new courses are published.":"Our course library is being prepared. Published courses will appear here for you to explore and enrol in."} action="View course details layout" onAction={()=>navigate("details")}/>:null}
     </section>;
   }
 
-  function Dashboard() {
+  function CourseDetails() {\n    return <section className="page-content wrap"><div className="eyebrow">COURSE INFORMATION</div><div className="page-heading"><div><h1>Course <em>details.</em></h1><p>Course descriptions, curriculum, pricing and enrolment information.</p></div><Button kind="outline" onClick={()=>navigate("explore")}>← Course library</Button></div><EmptyState title="No published course selected." body="When a course is published, its full description, curriculum, price and enrolment options will appear on this page. No payment or enrolment has been processed." action="Back to course library" onAction={()=>navigate("explore")}/></section>;\n  }\n\n  function Dashboard() {
     if (!user) return <section className="page-content wrap"><EmptyState title="Your learning space awaits." body="Sign in to access your student dashboard and learning activity." action="Student sign in" onAction={()=>openAuth("signin")}/></section>;
     return <section className="page-content wrap"><div className="eyebrow">STUDENT SPACE</div><div className="page-heading"><div><h1>Welcome back<em>.</em></h1><p>{user.email}</p></div><Button kind="outline" onClick={()=>navigate("explore")}>Explore courses ↗</Button></div><div className="dashboard-grid"><div className="dashboard-card"><span className="card-kicker">YOUR LEARNING</span><h2>Every new skill<br/>starts somewhere.</h2><p>Your enrolled courses and progress will appear here.</p><Button onClick={()=>navigate("explore")}>Browse the library</Button></div><div className="dashboard-card light-card"><span className="card-kicker">YOUR ACHIEVEMENTS</span><h2>Keep growing.</h2><p>Certificates you earn will be collected in your profile.</p><Button kind="outline" onClick={()=>navigate("certificates")}>View certificates</Button></div></div><div className="quick-links"><button onClick={()=>navigate("learning")}>Learning workspace <span>↗</span></button><button onClick={()=>navigate("profile")}>Account profile <span>↗</span></button><button onClick={signOut}>Sign out <span>↗</span></button></div></section>;
   }
@@ -116,6 +116,6 @@ export default function App() {
     return <section className="page-content wrap"><div className="eyebrow">YOUR ACHIEVEMENTS</div><div className="page-heading"><div><h1>Certificates<em>.</em></h1><p>Recognise every milestone in your learning journey.</p></div><Button kind="outline" onClick={()=>navigate("profile")}>← Profile</Button></div><EmptyState title="Your certificates will live here." body="Complete eligible courses to see your certificates here when certificate issuing is enabled." action="Go to my learning" onAction={()=>navigate("dashboard")}/></section>;
   }
 
-  const screens = {home:<Home/>,auth:<Auth/>,explore:<Explore/>,dashboard:<Dashboard/>,learning:<Learning/>,profile:<Profile/>,certificates:<Certificates/>};
+  const screens = {home:<Home/>,auth:<Auth/>,explore:<Explore/>,details:<CourseDetails/>,dashboard:<Dashboard/>,learning:<Learning/>,profile:<Profile/>,certificates:<Certificates/>};
   return <main className="site-shell"><Header/>{screens[page]||<Home/>}<footer className="footer"><Brand onClick={()=>navigate("home")}/><span>LEARN WITHOUT LIMITS.</span><span>© {new Date().getFullYear()} NOBLESEED ACADEMY</span></footer></main>;
 }
